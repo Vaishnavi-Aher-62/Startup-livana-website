@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Livana — Cloth Renting </title>
+  <meta name="description" content="Livana — cloth renting app. Editable single file." />
+  <style>
+    /* Reset & base */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#fff,#faf9fb);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.35;
+    }
+
+    /* Layout container */
+    .site {
+      max-width:1200px;
+      margin: 0 auto;
+      padding: 18px 20px 80px;
+    }
+
+    /* NAVBAR */
+    header.navbar {
+      display:flex;
+      align-items:center;
+      gap:16px;
+      justify-content:space-between;
+      padding: 14px 0;
+      position:sticky;
+      top:0;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(6px);
+      z-index:50;
+    }
+    .nav-left{display:flex; align-items:center; gap:12px;}
+    .logo {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      color:#2f3a36;
+    }
+    .logo img { height:44px; width:auto; display:block; }
+    .brand-text { font-weight:800; font-size:24px; color:#6fb92f; letter-spacing:0.5px; }
+    .brand-sub { font-size:12px; color:#6b6b6b; margin-top:2px; font-weight:600; }
+
+    /* Search */
+    .searchbar { flex:1; display:flex; justify-content:center; padding:0 18px; }
+    .searchbar input{
+      width:100%;
+      max-width:640px;
+      padding:12px 18px;
+      border-radius:28px;
+      border:1px solid #e6e6e6;
+      box-shadow:0 2px 10px rgba(12,12,12,0.03);
+      outline:none;
+      font-size:15px;
+    }
+    .searchbar input:focus{ border-color:#7fc028; box-shadow:0 6px 20px rgba(127,192,40,0.12); }
+
+    .nav-actions { display:flex; gap:12px; align-items:center; font-size:18px; color:#6b6b6b; }
+
+    /* Categories bubbles row */
+    .cats-wrap {
+      margin:18px 0 14px;
+      display:flex;
+      justify-content:center;
+    }
+    .cats {
+      width:100%;
+      max-width:1100px;
+      display:flex;
+      gap:22px;
+      overflow-x:auto;
+      padding:10px 6px;
+      scroll-padding-left:20px;
+      -webkit-overflow-scrolling:touch;
+    }
+    .cat {
+      flex:0 0 auto;
+      text-align:center;
+      font-size:13px;
+      color:#333;
+      min-width:78px;
+    }
+    .cat .thumb {
+      width:74px; height:74px; border-radius:50%; overflow:hidden; display:inline-block;
+      border:3px solid rgba(127,192,40,0.14);
+      box-shadow:0 6px 16px rgba(12,12,12,0.06);
+      display:flex; align-items:center; justify-content:center;
+      background:#fff;
+    }
+    .cat img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .cat span{ display:block; margin-top:8px; font-weight:600; color:#444; }
+
+    /* Hero / banner area */
+    .hero {
+      display:flex;
+      gap:18px;
+      align-items:stretch;
+      margin:18px 0;
+    }
+    .hero .banner {
+      flex:1.6;
+      border-radius:14px;
+      min-height:260px;
+      background:linear-gradient(135deg,#7fc028,#cfeeb5);
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:28px;
+      font-weight:800;
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(36,60,50,0.06);
+    }
+    .hero .banner .slides { display:flex; width:300%; height:100%; transition:transform 0.5s ease; }
+    .hero .banner .slide { width:100%; flex-shrink:0; }
+    .hero .banner .slide img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .hero aside.cover {
+      flex:0.6;
+      border-radius:12px;
+      overflow:hidden;
+      min-height:260px;
+      background:#fff;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 6px 18px rgba(12,12,12,0.06);
+    }
+    .hero aside.cover img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* Section header */
+    .strip-head {
+      display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:28px;
+    }
+    .strip-head h2{ margin:0; font-size:20px; font-weight:800; color:#222; }
+    .btn {
+      background:#7fc028; color:white; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:700;
+      box-shadow:0 6px 18px rgba(127,192,40,0.12); border:none;
+    }
+
+    /* Product grid */
+    .grid {
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+      align-items:start;
+    }
+    .card {
+      background:#fff;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(12,12,12,0.05);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(12,12,12,0.12); }
+    .card img{ width:100%; height:220px; object-fit:cover; display:block; }
+    .meta{ padding:12px 14px; font-weight:700; font-size:15px; color:#1e1e1e; display:flex; justify-content:space-between; align-items:center; }
+    .meta .muted{ font-size:13px; font-weight:600; color:#7b7b7b; }
+
+    /* Dots small */
+    .dots { position:absolute; left:50%; transform:translateX(-50%); bottom:12px; display:flex; gap:6px; }
+    .dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.6); border:2px solid rgba(255,255,255,0.22); cursor:pointer; }
+    .dot.active{ background:#fff; box-shadow:0 6px 12px rgba(0,0,0,0.12); }
+
+    /* responsive tweaks */
+    @media (max-width:900px){
+      .site{ padding:14px 12px 60px }
+      .brand-text{ font-size:20px }
+      .hero{ flex-direction:column }
+      .hero .banner, .hero aside.cover { min-height:200px }
+      .searchbar{ padding:0 8px }
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash screen (full logo) -->
+  <div id="splash" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#ffffff;z-index:9999;">
+    <div style="text-align:center;opacity:0;animation:logoIn .6s ease forwards">
+      <!-- Replace this with your transparent/full logo file named your-logo.png -->
+      <img src="your-logo.png" alt="Livana logo" style="max-width:360px;width:45vw;height:auto;display:block;margin:0 auto;" />
+    </div>
+  </div>
+
+  <div class="site" id="site">
+    <header class="navbar" role="banner">
+      <div class="nav-left">
+        <!-- full logo (icon + text) -->
+        <a href="#" class="logo" aria-label="Livana home">
+          <img src="your-logo.png" alt="Livana logo" />
+          <div>
+            <div class="brand-text">LIVANA</div>
+            <div class="brand-sub">Cloth renting — rent, rock, return</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="searchbar" role="search">
+        <input id="searchBox" placeholder="Search for dresses, sarees, blazers, brands..." aria-label="Search">
+      </div>
+
+      <div class="nav-actions" aria-hidden="false">
+        <button class="icon" title="Wishlist">♡</button>
+        <button class="icon" title="Cart">🛒</button>
+        <button class="icon" title="Account">👤</button>
+      </div>
+    </header>
+
+    <!-- categories -->
+    <div class="cats-wrap" aria-hidden="false">
+      <div class="cats" id="cats">
+        <div class="cat"><div class="thumb"><img src="ethnic.jpeg" alt="ethnic"></div><span>Ethnic</span></div>
+        <div class="cat"><div class="thumb"><img src="womens.jpeg" alt="western"></div><span>Western</span></div>
+        <div class="cat"><div class="thumb"><img src="mens.jpeg" alt="men"></div><span>Men's</span></div>
+        <div class="cat"><div class="thumb"><img src="wo.jpeg" alt="women"></div><span>Women's</span></div>
+        <div class="cat"><div class="thumb"><img src="assesories.jpeg" alt="accessories"></div><span>Accessories</span></div>
+        <div class="cat"><div class="thumb"><img src="kids.jpeg" alt="kids"></div><span>Kids</span></div>
+        <div class="cat"><div class="thumb"><img src="girls.jpeg" alt="designer"></div><span>Designers</span></div>
+        <div class="cat"><div class="thumb"><img src="How to use the half payment budget method.jpeg" alt="budget"></div><span>Budget</span></div>
+      </div>
+    </div>
+
+    <!-- hero -->
+    <section class="hero" aria-label="Featured">
+      <div class="banner" id="banner">
+        <div class="slides" id="slides">
+          <div class="slide"><img src="Kartik Aryan Collectible, Kartik Aryan x Manyavar.jpeg" alt="banner1"></div>
+          <div class="slide"><img src="PP.jpeg" alt="banner2"></div>
+          <div class="slide"><img src="Soch Favourites.jpeg" alt="banner3"></div>
+        </div>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+      </div>
+
+      <aside class="cover" aria-hidden="false">
+        <img src="Fashion Magazine Template Vector EPS, AI.jpeg" alt="cover">
+      </aside>
+    </section>
+
+    <!-- trending strip -->
+    <div class="strip-head">
+      <h2>Trending now</h2>
+      <a class="btn" href="#">Explore</a>
+    </div>
+
+    <div class="grid" id="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop" alt="p1">
+        <div class="meta"><span>Designer Anarkali</span><span class="muted">₹999</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1200&auto=format&fit=crop" alt="p2">
+        <div class="meta"><span>Party Shacket</span><span class="muted">₹599</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?q=80&w=1200&auto=format&fit=crop" alt="p3">
+        <div class="meta"><span>Classic Saree</span><span class="muted">₹799</span></div>
+      </div>
+
+      <div class="card">
+        <img src="Customized Men's 3 Piece Suit For Wedding Cocktail Prom Party Attire, Groomsmen And Grooms Outfit, Embellished Suit, Embroidered Men Shirt.jpeg" alt="p4">
+        <div class="meta"><span>Men's Blazer</span><span class="muted">₹699</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?q=80&w=1200&auto=format&fit=crop" alt="p5">
+        <div class="meta"><span>Kids Twin Set</span><span class="muted">₹299</span></div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop" alt="p6">
+        <div class="meta"><span>Bridal Lehenga</span><span class="muted">₹2499</span></div>
+      </div>
+    </div>
+
+    <footer style="margin:28px 0 60px;text-align:center;color:#6b6b6b;font-size:13px">
+      © Livana — cloth renting.
+    </footer>
+  </div>
+
+  <script>
+    /* Splash behavior: show 2s then fade out */
+    (function(){
+      const splash = document.getElementById('splash');
+      // keep page from scrolling while splash is visible
+      document.documentElement.style.overflow = 'hidden';
+      window.addEventListener('load', () => {
+        setTimeout(()=> {
+          splash.style.transition = 'opacity .45s ease, visibility .45s ease';
+          splash.style.opacity = '0';
+          setTimeout(()=> {
+            splash.style.display = 'none';
+            document.documentElement.style.overflow = '';
+          }, 500);
+        }, 2000);
+      });
+    })();
+
+    /* Simple banner carousel with dots */
+    (function(){
+      const slidesWrap = document.getElementById('slides');
+      const slides = slidesWrap.children;
+      const total = slides.length;
+      const dotsWrap = document.getElementById('dots');
+      let idx = 0, timer;
+
+      // create dots
+      for(let i=0;i<total;i++){
+        const d = document.createElement('div');
+        d.className = 'dot' + (i===0?' active':'');
+        d.dataset.i = i;
+        d.addEventListener('click', ()=> go(i));
+        dotsWrap.appendChild(d);
+      }
+      const dots = dotsWrap.children;
+
+      function render(){
+        slidesWrap.style.transform = `translateX(-${idx * 100}%)`;
+        for(let i=0;i<dots.length;i++) dots[i].classList.toggle('active', i===idx);
+      }
+      function go(i){
+        idx = (i + total) % total;
+        render();
+        resetTimer();
+      }
+      function resetTimer(){
+        clearInterval(timer);
+        timer = setInterval(()=> { idx = (idx+1) % total; render(); }, 3500);
+      }
+      render();
+      resetTimer();
+
+      // pause on hover (desktop)
+      const banner = document.getElementById('banner');
+      banner.addEventListener('mouseenter', ()=> clearInterval(timer));
+      banner.addEventListener('mouseleave', resetTimer);
+    })();
+
+    /* Category tap visual */
+    document.querySelectorAll('.cat').forEach(c=>{
+      c.addEventListener('click', ()=>{
+        document.querySelectorAll('.cat').forEach(x=>x.style.opacity=0.6);
+        c.style.opacity = 1;
+        // optionally navigate or filter
+      });
+    });
+
+    /* Search quick demo */
+    document.getElementById('searchBox').addEventListener('keydown', (e) => {
+      if(e.key === 'Enter'){
+        alert('Search: ' + e.target.value + '\n(placeholder — integrate API later)');
+      }
+    });
+  </script>
+
+  <style>
+    /* small animation for splash logo */
+    @keyframes logoIn { from { opacity: 0; transform: translateY(8px) scale(.98) } to { opacity:1; transform: translateY(0) scale(1) } }
+  </style>
+</body>
+</html>
